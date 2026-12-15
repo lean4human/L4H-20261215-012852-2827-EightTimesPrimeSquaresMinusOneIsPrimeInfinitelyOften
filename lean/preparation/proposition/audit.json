@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "p=2 给出 31 且保留在集合中，p=0、1 因 p.Prime 为假而被排除。",
+      "clause": "statement-en",
+      "conclusion": "该闭合命题断言合格的 p 有无穷多个。取其否定恰好回答英文问句的否定方向。",
+      "definitions": "8p^2-1 由固定目标的 8 * p ^ 2 - 1 表示，p.Prime 与结果的 .Prime 采用自然数素性。",
+      "dependencies": "Target.lean 第 1 行导入 Mathlib，第 4 行使用 Nat.Prime、自然数平方和减法以及 Set.Infinite。",
+      "hypotheses": "集合谓词保留输入的素性和结果的素性，两者必须由同一个 p 同时满足。",
+      "nonvacuity": "p=2 和 p=3 分别给出 31 和 71，均为素数，这两项属于被询问的集合。",
+      "quantifiers": "英文的 infinitely many primes p 对应集合标注 Set ℕ 后的 .Infinite，计数对象是合格的输入 p。",
+      "scope_and_credit": "冻结稿第 5 行对应现行索引评论首句。以布卢姆的索引为可核出处，首倡者和提议年份待考。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p≥2 保证 8p²−1≥31，故自然数减法在所有合格输入上和整数减法一致。",
+      "clause": "statement-zh",
+      "conclusion": "中文问句和英文问句逐输入等价。两者都询问是否存在无穷多个满足合取条件的 p。",
+      "definitions": "KaTeX 实际输出中，数字 2 是 p 的上标，随后为减号和数字 1。Lean 自然数式的运算顺序相同。",
+      "dependencies": "同版 KaTeX 0.19.1 渲染冻结稿第 31 行的 p 和 8p^2-1，并与英文题面检查同一 HTML 和 MathML 输出。",
+      "hypotheses": "「也是素数」要求在 p 自身为素数时，8p²−1 同时为素数，对应 Lean 中的合取。",
+      "nonvacuity": "例如 p=3 时 8·3²−1=71，给出可核的正例。无穷性由独立的集合结论表达。",
+      "quantifiers": "「无穷多个素数 p」明确量化不同的素数输入，对应同一自然数集合的无穷性。",
+      "scope_and_credit": "冻结稿第 31 行译自索引评论的减一猜想。原刊第 28 页另有加一文字，保留保罗·埃尔德什的原刊归功。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小素数输入 p=2 得到 31。自然数减法在此处已经有正的差，对所有更大的素数也如此。",
+      "clause": "assumptions-en",
+      "conclusion": "英文假设完整说明计算的输入域及正值范围。目标对这些输入同时要求结果素性。",
+      "definitions": "Lean 的 ℕ 给出自然数域，p.Prime 蕴含 p≥2。对该域，8 * p ^ 2 - 1 正确表示正的整数值。",
+      "dependencies": "冻结稿第 13 行经同版 KaTeX 渲染三处行内公式，Target.lean 第 4 行以 Nat.Prime 和 ℕ 表达该域。",
+      "hypotheses": "The variable p ranges over the positive primes 对应 p.Prime。题面所述的结果正性随 p≥2 自动成立。",
+      "nonvacuity": "最小允许输入 p=2 已满足域条件和结果素性。p=3 也是满足这两项条件的正素数输入。",
+      "quantifiers": "英文对每个正素数 p 说明 8p²−1 的正性，合格输入的无穷量词仍在题面及整个目标中。",
+      "scope_and_credit": "英文正性说明是与索引等价的域解释。排除 p=2 出现在 Formal Conjectures 第 66 行的构造中。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=0、1 已不满足素性。p=2 允许，减一后的 31 为正数且为素数。",
+      "clause": "assumptions-zh",
+      "conclusion": "中文假设与英文在正素数域上等价，且同一目标的第二项素性条件直接对减一后的值应用。",
+      "definitions": "自然数范围内的 p.Prime 表达正素数，8p²−1 由于 p≥2 而给出相同的正整数值。",
+      "dependencies": "冻结稿第 35 行渲染两处 p 和一处 8p^2-1。目标第 4 行的集合只用 Mathlib 中已有的定义。",
+      "hypotheses": "中文逐字保留正素数输入和减一值的正性。冻结 Lean 用 p.Prime 及自然数域保证第一项及其正性后果。",
+      "nonvacuity": "p=2 和 p=3 分别产生正的 31 和 71，说明所用定义域和同时素性条件都有可核实例。",
+      "quantifiers": "「对每个这样的 p」指每个正素数，说明值域正性。要求无穷多个输入的量词由题面承担。",
+      "scope_and_credit": "正性说明辅助阅读现行索引，保留原有变体的全体正素数范围。第 54–55 行的条件推导另以无穷性为前提。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "da1251dfa77c1b82b988989160b5a4fde467d21efc4af327fab18d8213787c76",
+  "repository": "lean4human/L4H-20261215-012852-2827-EightTimesPrimeSquaresMinusOneIsPrimeInfinitelyOften",
+  "reviewer_operation": "site-review-nixlhmDzj8Jlcj55n5ypFC_wN_WHMYJSEAlACbfC4lo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "现行 E913 与冻结 HTML 第 419 行都对全部素数输入 p 询问 8p²−1 亦为素数的无穷性。冻结稿第 5、31 行保留两项素性和无穷量词，第 13、35 行的正性由 p≥2 推出。Target.lean 第 4 行逐输入给出同一判定集合，所以其成立或否定都完整回答该变体。Er82c 印刷第 27 页式（5）（6）及第 28 页第二段界定主问与加一文字。固定上游第 44–50 行记录同一减一猜想，第 52–98 行从该猜想推出主问。两处出处的符号、量词和归功均有各自定位。",
+  "source_digest": "43daaedfc718fc1866593f8723093167f59c533803faab8bf63a9f9f9edc347c",
+  "target_id": "proposition"
+}
