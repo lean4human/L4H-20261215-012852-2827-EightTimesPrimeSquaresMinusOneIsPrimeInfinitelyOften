@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-012852-2827-EightTimesPrimeSquaresMinusOneIsPrimeInfinitelyOften",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "74bc485146bcd20ef1e4148dbcc4fd757e5be155c88af13d0ce41c794c8aa9d0",
+      "source": {
+        "revision": "379067d789205a2028d52174914a35b3efcd60b4",
+        "path": "README.md",
+        "sha256": "5c3436ff5135bd336aa4aa6e5f912e16dc7868799d35f609286b73675e52cab3",
+        "authors": [
+          "Thomas F. Bloom"
+        ],
+        "locator": "Erdős Problems no. 913, first sentence of the commentary under the question. Formal Conjectures, file for Problem 913, lines 44–50.",
+        "prior_credit": "Thomas F. Bloom’s index is the cited source for the minus-one wording. The Formal Conjectures Authors state it and prove its implication for Problem 913. The initial proposer and proposal date remain undetermined."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many primes $p$ for which $8p^2-1$ is prime?",
+          "title": "Prime values of eight times a prime square minus one in the variant of Erdős Problem 913",
+          "value": "The simultaneous prime values give a concrete route to infinitely many consecutive products with exponents one, two, and three."
+        },
+        "zh": {
+          "statement": "是否有无穷多个素数 $p$，使得 $8p^2-1$ 也是素数？",
+          "title": "埃尔德什第 913 题的八倍素数平方减一变体",
+          "value": "如果两个表达式同时取素数值的情形有无穷多次，就能构造无穷多个指数为一、二、三的相邻整数乘积。"
+        }
+      }
+    }
+  }
 }
