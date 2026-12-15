@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Are there infinitely many primes $p$ for which $8p^2-1$ is prime?",
+      "id": "statement-en",
+      "lean_fragment": "({p : ℕ | p.Prime ∧ (8 * p ^ 2 - 1).Prime} : Set ℕ).Infinite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否有无穷多个素数 $p$，使得 $8p^2-1$ 也是素数？",
+      "id": "statement-zh",
+      "lean_fragment": "({p : ℕ | p.Prime ∧ (8 * p ^ 2 - 1).Prime} : Set ℕ).Infinite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The variable $p$ ranges over the positive primes. The integer $8p^2-1$ is positive for each such $p$.",
+      "id": "assumptions-en",
+      "lean_fragment": "({p : ℕ | p.Prime ∧ (8 * p ^ 2 - 1).Prime} : Set ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "变量 $p$ 取正素数。对每个这样的 $p$，整数 $8p^2-1$ 都是正数。",
+      "id": "assumptions-zh",
+      "lean_fragment": "({p : ℕ | p.Prime ∧ (8 * p ^ 2 - 1).Prime} : Set ℕ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d6ebf2b790afdcb70822c8166f2e045bfe52fa73",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target asks for infinitude of the prime inputs to the minus-one expression, with both primality tests and the original quantifier stated as a closed Lean proposition.",
+      "credit": "Thomas F. Bloom’s Erdős Problems index records the minus-one conjecture. Its first proposer and date are undetermined. Paul Erdős’s 1982 paper prints a plus-one assertion, and the Formal Conjectures authors formalize the index variant and give the conditional implication to the main question.",
+      "motivation": "Each odd prime satisfying the minus-one primality condition yields a distinct pair of adjacent positive integers. Three different prime exponents occur in the product of that pair.",
+      "statement": "Are there infinitely many primes $p$ for which $8p^2-1$ is prime?",
+      "title": "Prime values of eight times a prime square minus one in the variant of Erdős Problem 913"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标把索引第一句完整写成闭合命题，对素数输入和减一后的素数值同时施加素性条件，并要求这样的输入有无穷多个。",
+      "credit": "托马斯·布卢姆的《埃尔德什问题》索引记录减一猜想。首位提出者及提出时间待考。保罗·埃尔德什 1982 年原刊印的是加一式。Formal Conjectures 作者形式化了索引的减一变体，并给出由变体推出主问的条件证明。",
+      "motivation": "每个满足减一版素数值条件的奇素数都给出一对不同的相邻正整数。这一对整数的乘积恰有三种互异的素因子指数。",
+      "statement": "是否有无穷多个素数 $p$，使得 $8p^2-1$ 也是素数？",
+      "title": "埃尔德什第 913 题的八倍素数平方减一变体"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-012852-2827-EightTimesPrimeSquaresMinusOneIsPrimeInfinitelyOften",
+  "review_scope": {
+    "boundary_cases": "p=0、1 被素性排除。p=2 给出 31，仍属于本站集合。向指数 1、2、3 的构造映射时去除 p=2，因为此时 2 与 p 重合，给出 31·2⁵。p=3 给出 71。",
+    "correspondence": {
+      "conclusion": "集合 {p ∈ ℕ | p 为素数且 8p²−1 为素数} 无穷，即对任意自然数上界都存在更大的合格素数输入。",
+      "correspondence": "正素数在自然数和整数中的表示逐个对应。该对应保留平方、乘八、减一和素性，因此保留合格输入集合的无穷性。冻结稿第 5、13、31、35 行与 Target.lean 第 4 行等价。",
+      "definitions": "Target.lean 第 3–5 行定义闭合命题。第 4 行把素数输入及正的减一式写成 Set ℕ 的合取谓词，数学上的 8p²−1 与 Lean 自然数减法在该输入域一致。",
+      "hypotheses": "每个合格输入必须满足 p.Prime，并使 (8 * p ^ 2 - 1).Prime 成立。p.Prime 蕴含 p ≥ 2 和 8p²−1 ≥ 31，题面正性随域条件得到。",
+      "reviewer": "site-review-nixlhmDzj8Jlcj55n5ypFC_wN_WHMYJSEAlACbfC4lo",
+      "scope": "冻结命题覆盖 E913 评论中的减一猜想。原刊第 27 页式（5）（6）和第 28 页第二段、索引主问及固定 Lean 的条件推导用于核定出处与命题边界。",
+      "source_statement": "现行 E913 页面主问之后评论首句的原文为 “It is likely that there are infinitely many primes $p$ such that $8p^2-1$ is also prime,”。冻结 HTML 第 419 行收录同一句，固定 Formal Conjectures 第 44–50 行复述并声明该命题。"
+    },
+    "dependencies": "从冻结稿静态核对 Mathlib 的 Nat.Prime、自然数运算、Set 与 Set.Infinite。用 KaTeX 0.19.1 实际渲染两语。固定上游条件结论及其显式前提按源码核读，Lean 与 Lake 均未运行。",
+    "domains": "p 取自然数中的素数，故 p ≥ 2。8p²−1 是正整数，Lean 的 Nat 减法在该域上得到同一个值。相邻乘积的左端点另记 m，在主问中取正整数。",
+    "nonvacuity": "p=2 与 p=3 分别给出素数 31 和 71，所以目标集合非空。其无穷性仍为所问结论，固定上游第 48–50 行保留 sorry。",
+    "preparer": "site-publication-d6ebf2b790afdcb70822c8166f2e045bfe52fa73",
+    "reviewer": "site-review-nixlhmDzj8Jlcj55n5ypFC_wN_WHMYJSEAlACbfC4lo",
+    "source_sha256": "43daaedfc718fc1866593f8723093167f59c533803faab8bf63a9f9f9edc347c",
+    "target_digest": "74bc485146bcd20ef1e4148dbcc4fd757e5be155c88af13d0ce41c794c8aa9d0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas F. Bloom"
+    ],
+    "locator": "Erdős Problems no. 913, first sentence of the commentary under the question. Formal Conjectures, file for Problem 913, lines 44–50.",
+    "path": "README.md",
+    "prior_credit": "Thomas F. Bloom’s index is the cited source for the minus-one wording. The Formal Conjectures Authors state it and prove its implication for Problem 913. The initial proposer and proposal date remain undetermined.",
+    "revision": "d6ebf2b790afdcb70822c8166f2e045bfe52fa73",
+    "sha256": "43daaedfc718fc1866593f8723093167f59c533803faab8bf63a9f9f9edc347c"
+  },
+  "source_digest": "43daaedfc718fc1866593f8723093167f59c533803faab8bf63a9f9f9edc347c",
+  "sources": {
+    "README.md": {
+      "sha256": "43daaedfc718fc1866593f8723093167f59c533803faab8bf63a9f9f9edc347c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n({p : ℕ | p.Prime ∧ (8 * p ^ 2 - 1).Prime} : Set ℕ).Infinite\n)\n",
+    "state": "preparing",
+    "target_digest": "74bc485146bcd20ef1e4148dbcc4fd757e5be155c88af13d0ce41c794c8aa9d0"
+  },
+  "target_id": "proposition"
+}
